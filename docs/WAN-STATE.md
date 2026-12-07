@@ -31,3 +31,14 @@ cat /tmp/wan-watch.log
 ## 插卡后
 
 最多 2 分钟自动恢复；急的话手动跑一次 `wan-watch`，或 `/etc/init.d/network restart`。
+
+## fake-ip 本地路由
+
+混模式下只有**转发流量**会被标记进 mihomo，路由器自身的 curl/wget 解析到 `198.18.x` 后会直连超时
+（订阅更新失败就是这个原因）。`/opt/changxing60/bin/wan-fakeip-route` 用一条 ip rule 把本地到
+`198.18.0.0/15` 的流量也导入 TUN，cron 每 2 分钟确保其存在。
+
+```sh
+ip rule add to 198.18.0.0/15 lookup 100 priority 32000
+curl -s -o /dev/null -w '%{http_code}\n' https://www.google.com   # 现在本地也能通
+```

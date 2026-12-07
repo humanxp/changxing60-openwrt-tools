@@ -71,10 +71,10 @@ CPU governor 拉到 2002 MHz。
 ```sh
 git clone https://github.com/humanxp/changxing60-openwrt-tools.git
 cd changxing60-openwrt-tools
-scripts/install-from-release.sh --tag v1.1.8
+scripts/install-from-release.sh --tag v1.1.9
 ```
 
-脚本会做完整流程：下载并校验 [Release v1.1.8](https://github.com/humanxp/changxing60-openwrt-tools/releases/tag/v1.1.8)
+脚本会做完整流程：下载并校验 [Release v1.1.9](https://github.com/humanxp/changxing60-openwrt-tools/releases/tag/v1.1.9)
 资源 → 检查设备（型号 / slot / root / 空闲区）→ **用目标机自己的 `boot_a` 生成 boot 镜像** →
 解包 rootfs → 写 `boot_b` → 写 `misc` → 重启。
 
@@ -242,7 +242,7 @@ Android 侧同卡同小区 300+ Mbps，最初的 OpenWrt 只有约 200 Mbps。�
 - SSH 主机密钥、root 密码哈希、热点 PSK 均已重置为通用默认值；
 - 设备序列号、IMEI、账号信息不进入镜像。
 
-> v1.0.0 曾误带一份 ShellCrash 配置，已删除该 Release 并由 v1.1.8 取代。
+> v1.0.0 曾误带一份 ShellCrash 配置，已删除该 Release 并由 v1.1.9 取代。
 
 ## 许可与免责
 
